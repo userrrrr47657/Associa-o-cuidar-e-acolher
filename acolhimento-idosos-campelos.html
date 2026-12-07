@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acolhimento de Idosos | Campelos, Torres Vedras</title>
+    <style>
+        :root {
+            --cor-primaria: #2c6e49;
+            --cor-primaria-escura: #1e4d32;
+            --cor-secundaria: #d97706;
+            --cor-fundo: #faf9f6;
+            --cor-branco: #ffffff;
+            --cor-texto: #2d3748;
+            --cor-texto-suave: #5a6577;
+            --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --raio: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            font-size: 18px;
+        }
+
+        header {
+            background-color: var(--cor-branco);
+            box-shadow: var(--sombra);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--cor-texto);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cor-primaria);
+        }
+
+        .btn-destaque {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-branco) !important;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--raio);
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-destaque:hover {
+            background-color: #b45309;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e4d32 0%, #2c6e49 100%);
+            color: var(--cor-branco);
+            text-align: center;
+            padding: 5.5rem 1.5rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge-local {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.18);
+            padding: 0.35rem 1.1rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-botoes {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primario, .btn-secundario {
+            padding: 0.9rem 1.8rem;
+            border-radius: var(--raio);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.2s, background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primario {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-branco);
+        }
+
+        .btn-primario:hover {
+            background-color: #b45309;
+            transform: translateY(-2px);
+        }
+
+        .btn-secundario {
+            background-color: var(--cor-branco);
+            color: var(--cor-primaria);
+        }
+
+        .btn-secundario:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 4.5rem 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .titulo-seccao {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .titulo-seccao h2 {
+            font-size: 2.1rem;
+            color: var(--cor-primaria);
+            margin-bottom: 0.5rem;
+        }
+
+        .titulo-seccao p {
+            color: var(--cor-texto-suave);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .missao-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .missao-texto h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--cor-primaria-escura);
+        }
+
+        .missao-texto p {
+            margin-bottom: 1rem;
+        }
+
+        .estatisticas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-box {
+            background: var(--cor-branco);
+            padding: 1.3rem;
+            border-radius: var(--raio);
+            box-shadow: var(--sombra);
+            border-left: 4px solid var(--cor-secundaria);
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--cor-primaria);
+            margin-bottom: 0.3rem;
+        }
+
+        .fundo-alternativo {
+            background-color: #eef3ef;
+            max-width: 100%;
+        }
+
+        .cards-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: var(--cor-branco);
+            padding: 2rem;
+            border-radius: var(--raio);
+            box-shadow: var(--sombra);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icone {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--cor-primaria);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .formulario-box {
+            background: var(--cor-branco);
+            padding: 2.5rem;
+            border-radius: var(--raio);
+            box-shadow: var(--sombra);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-grupo {
+            margin-bottom: 1.3rem;
+        }
+
+        .form-grupo label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-grupo input,
+        .form-grupo select,
+        .form-grupo textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-grupo input:focus,
+        .form-grupo select:focus,
+        .form-grupo textarea:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+        }
+
+        .mensagem-sucesso {
+            display: none;
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        footer {
+            background-color: var(--cor-primaria-escura);
+            color: var(--cor-branco);
+            padding: 3.5rem 1.5rem 1.5rem;
+        }
+
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #fcd34d;
+        }
+
+        .footer-col p, .footer-col li {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            list-style: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .estatisticas {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">🤝 Associação cuidar e acolher</a>
+            <nav>
+                <ul>
+                    <li><a href="#missao">A Nossa Missão</a></li>
+                    <li><a href="#programas">O Que Fazemos</a></li>
+                    <li><a href="#participar">Participar</a></li>
+                    <li><a href="#contactos" class="btn-destaque">Contactar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <span class="badge-local">📍 Campelos e Outeiro da Cabeça, Torres Vedras</span>
+            <h1>Nenhum idoso deve enfrentar a solidão sozinho.</h1>
+            <p>Levamos companhia, escuta ativa e apoio comunitário aos nossos seniores em Campelos e arredores, devolvendo sorrisos e laços de vizinhança.</p>
+            <div class="hero-botoes">
+                <a href="#participar" class="btn-primario">Quero Ser Voluntário</a>
+                <a href="#participar" class="btn-secundario">Sinalizar um Idoso</a>
+            </div>
+        </div>
+    </div>
+
+    <section id="missao">
+        <div class="titulo-seccao">
+            <h2>A Nossa Missão em Campelos</h2>
+            <p>Construímos pontes entre gerações para garantir que os nossos idosos vivem com dignidade, afeto e integração na comunidade.</p>
+        </div>
+        <div class="missao-grid">
+            <div class="missao-texto">
+                <h3>Proximidade que transforma vidas</h3>
+                <p>Nas zonas rurais e freguesias do concelho de Torres Vedras, muitos idosos vivem isolados, longe da família ou com dificuldades de mobilidade.</p>
+                <p>A associação <strong>Acolhimento de Idosos</strong> nasceu em Campelos para combater o isolamento social através de visitas regulares, acompanhamento em tarefas do dia a dia e encontros comunitários.</p>
+            </div>
+            <div class="estatisticas">
+                <div class="stat-box">
+                    <strong>100% Local</strong>
+                    <span>Atuação direta em Campelos e freguesias vizinhas</span>
+                </div>
+                <div class="stat-box">
+                    <strong>Apoio Gratuito</strong>
+                    <span>Visitas e companhia sem custos para os seniores</span>
+                </div>
+                <div class="stat-box">
+                    <strong>Escuta Ativa</strong>
+                    <span>Combate diário à solidão e ao isolamento emocional</span>
+                </div>
+                <div class="stat-box">
+                    <strong>Rede Solidária</strong>
+                    <span>Voluntários, vizinhos e instituições unidos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="fundo-alternativo">
+        <section id="programas">
+            <div class="titulo-seccao">
+                <h2>Como Ajudamos</h2>
+                <p style=""><span style="font-size: 2.2rem; background-color: rgb(255, 255, 255); color: rgb(45, 55, 72);">🏡</span></p></div><div class="cards-grid"><div class="card">
+                    <h3>Visitas de Companhia</h3>
+                    <p>Voluntários formados visitam regularmente idosos em suas casas para conversar, ler, jogar cartas ou simplesmente partilhar um café.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icone">📞</div>
+                    <h3>Linha Amiga</h3>
+                    <p>Chamadas telefónicas periódicas para saber como estão, lembrar medicação e garantir que há sempre alguém atento do outro lado.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icone">🚶‍♂️</div>
+                    <h3>Acompanhamento Local</h3>
+                    <p>Apoio em pequenas deslocações ao centro de saúde, farmácia, compras em Campelos ou passeios ao ar livre.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icone">☕</div>
+                    <h3>Tardes de Convívio</h3>
+                    <p>Encontros mensais com música tradicional, lanches partilhados e atividades intergeracionais na nossa comunidade.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="participar">
+        <div class="titulo-seccao">
+            <h2>Faça Parte Desta Rede</h2>
+            <p>Quer oferecer o seu tempo como voluntário ou conhece um vizinho em Campelos que precise de companhia? Fale connosco.</p>
+        </div>
+        <div class="formulario-box">
+            <form id="formAcolhimento">
+                <div class="form-grupo">
+                    <label for="tipo">Como pretende colaborar?</label>
+                    <select id="tipo" name="tipo" required="">
+                        <option value="voluntario">Quero ser voluntário(a)</option>
+                        <option value="sinalizar">Quero sinalizar um idoso que precisa de apoio</option>
+                        <option value="parceria">Quero apoiar com bens ou parcerias locais</option>
+                    </select>
+                </div>
+                <div class="form-grupo">
+                    <label for="nome">O seu nome completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Ex: Maria João Silva" required="">
+                </div>
+                <div class="form-grupo">
+                    <label for="telefone">Telefone / Telemóvel</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="Ex: 912 345 678" required="">
+                </div>
+                <div class="form-grupo">
+                    <label for="localidade">Localidade / Lugar</label>
+                    <input type="text" id="localidade" name="localidade" placeholder="Ex: Campelos, Outeiro da Cabeça, etc." required="">
+                </div>
+                <div class="form-grupo">
+                    <label for="mensagem">Mensagem ou disponibilidade</label>
+                    <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte-nos um pouco sobre a sua disponibilidade ou sobre a situação que pretende sinalizar..."></textarea>
+                </div>
+                <button type="submit" class="btn-primario" style="width: 100%;">Enviar Pedido</button>
+                <div id="msgSucesso" class="mensagem-sucesso">
+                    Obrigado pelo seu contacto! A equipa da Acolhimento de Idosos entrará em contacto brevemente.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer id="contactos">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Acolhimento de Idosos</h4>
+                <p>Associação comunitária dedicada a combater o isolamento sénior e a promover o envelhecimento ativo e acompanhado.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Onde Estamos</h4>
+                <ul>
+                    <li>📍 Campelos, 2565-001 Torres Vedras</li>
+                    <li>📞 +351 261 000 000 (Chamada rede fixa nacional)</li>
+                    <li>✉️ geral@acolhimentoidosos-campelos.pt</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Horário de Atendimento</h4>
+                <ul>
+                    <li>Segunda a Sexta: 09h30 – 17h30</li>
+                    <li>Sábado: Atividades comunitárias</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Acolhimento de Idosos — Campelos, Torres Vedras. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('formAcolhimento').addEventListener('submit', function(event) {
+            event.preventDefault();
+            document.getElementById('msgSucesso').style.display = 'block';
+            this.reset();
+        });
+    </script>
+
+
+</body></html>
